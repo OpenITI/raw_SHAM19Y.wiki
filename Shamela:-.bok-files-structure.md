@@ -6,7 +6,9 @@ Bok files are in fact mdb database files and can be opened in MS Access, or acce
 
 The files contain the following tables and columns: 
 
-* Main: contains the metadata of the file
+1. tables present in all files: 
+
+* Main: contains the metadata of the file. All columns are present in all bok files, but some columns contain data in only few files.
     * betaka : 
 
         a long string containing the main metadata about the book (different categories are separated by linebreaks; heading of category separated from data by a colon and a space (“: ”). 
@@ -51,7 +53,7 @@ The files contain the following tables and columns:
     * seal : ? (e.g., FFC9D645)
     * shrtcs : ? (e.g., 0)
     * tafseernam : ? (e.g., None)
-    * vername : ? (e.g., None)
+    * vername : ? (only has data  in 16/7509 files)
 
 * bxxxx (where xxxx is the Shamela id number of the book): contains the text
 	* id : id of the section
@@ -125,3 +127,134 @@ The files contain the following tables and columns:
 	* onum 
 	* part 
 	* sfilename
+
+## Overview of the frequency of these tables and columns in the Shamela bok files:
+
+|table name|column name    |present in number of files|data in number of files|
+|----------|---------------|--------------------------|-----------------------|
+|bxxxx     |               |7509                      |7509                   |
+|          |nass           |7509                      |7509                   |
+|          |seal           |7509                      |7509                   |
+|          |id             |7509                      |7509                   |
+|          |page           |7509                      |7451                   |
+|          |part           |7509                      |7449                   |
+|          |hno            |1748                      |1744                   |
+|          |na             |1027                      |100                    |
+|          |sora           |1027                      |100                    |
+|          |aya            |1027                      |100                    |
+|          |ppage1         |40                        |40                     |
+|          |ppart1         |40                        |40                     |
+|          |b1             |17                        |17                     |
+|          |blnk           |16                        |16                     |
+|          |ppart2         |7                         |7                      |
+|          |ppart3         |7                         |7                      |
+|          |ppage3         |7                         |7                      |
+|          |ppage2         |7                         |7                      |
+|          |done           |3                         |3                      |
+|          |ppage4         |2                         |2                      |
+|          |ppart4         |2                         |2                      |
+|          |b4             |1                         |1                      |
+|          |b2             |1                         |1                      |
+|          |b3             |1                         |1                      |
+|          |bhno           |1                         |1                      |
+|Main      |               |7509                      |7509                   |
+|          |oauth          |7509                      |7509                   |
+|          |auth           |7509                      |7509                   |
+|          |bver           |7509                      |7509                   |
+|          |oauthver       |7509                      |7509                   |
+|          |over           |7509                      |7509                   |
+|          |lng            |7509                      |7509                   |
+|          |betaka         |7509                      |7509                   |
+|          |aseal          |7509                      |7509                   |
+|          |seal           |7509                      |7509                   |
+|          |bk             |7509                      |7509                   |
+|          |onum           |7509                      |7509                   |
+|          |bkid           |7509                      |7509                   |
+|          |ad             |7509                      |7509                   |
+|          |cat            |7509                      |7509                   |
+|          |islamshort     |7509                      |7508                   |
+|          |authinf        |7509                      |7265                   |
+|          |higrid         |7509                      |7265                   |
+|          |pdfcs          |7509                      |6711                   |
+|          |pdf            |7509                      |6480                   |
+|          |inf            |7509                      |5617                   |
+|          |shrtcs         |2664                      |2124                   |
+|          |tafseernam     |7509                      |183                    |
+|          |vername        |7509                      |16                     |
+|          |blnk           |7509                      |16                     |
+|txxxx     |               |7509                      |7507                   |
+|          |sub            |7509                      |7507                   |
+|          |id             |7509                      |7507                   |
+|          |tit            |7509                      |7507                   |
+|          |lvl            |7509                      |7507                   |
+|abc       |               |7509                      |397                    |
+|          |a              |7509                      |397                    |
+|          |b              |7509                      |397                    |
+|          |c              |7509                      |397                    |
+|Shorts    |               |7509                      |341                    |
+|          |nass           |7509                      |341                    |
+|          |ramz           |7509                      |341                    |
+|          |bk             |7509                      |341                    |
+|sPdf      |               |7509                      |236                    |
+|          |part           |7509                      |236                    |
+|          |sfilename      |7509                      |236                    |
+|          |onum           |7509                      |236                    |
+|men_u     |               |7509                      |148                    |
+|          |id             |7509                      |148                    |
+|          |name           |7509                      |148                    |
+|          |bk             |7509                      |148                    |
+|avPdf     |               |7509                      |28                     |
+|          |cs             |7509                      |28                     |
+|          |def            |7509                      |28                     |
+|          |onum           |7509                      |28                     |
+|          |vername        |7509                      |28                     |
+|          |pdfver         |7509                      |28                     |
+|men_b     |               |7509                      |17                     |
+|          |id             |7509                      |17                     |
+|          |manid          |7509                      |17                     |
+|          |name           |7509                      |17                     |
+|          |bk             |7509                      |17                     |
+|nBound    |               |7509                      |13                     |
+|          |d              |7509                      |13                     |
+|          |b              |7509                      |13                     |
+|          |dver           |7509                      |13                     |
+|          |bver           |7509                      |13                     |
+|          |bcode          |7509                      |13                     |
+|oShr      |               |7509                      |9                      |
+|          |matn           |7509                      |9                      |
+|          |sharhid        |7509                      |9                      |
+|          |matnid         |7509                      |9                      |
+|          |sharh          |7509                      |9                      |
+|oShrooh   |               |7509                      |9                      |
+|          |matn           |7509                      |9                      |
+|          |matnver        |7509                      |9                      |
+|          |sharhver       |7509                      |9                      |
+|          |sharh          |7509                      |9                      |
+|Shrooh    |               |7509                      |0                      |
+|          |matn           |7509                      |0                      |
+|          |sharhid        |7509                      |0                      |
+|          |matnid         |7509                      |0                      |
+|          |sharh          |7509                      |0                      |
+|com       |               |7509                      |0                      |
+|          |id             |7509                      |0                      |
+|          |com            |7509                      |0                      |
+|          |bk             |7509                      |0                      |
+|men_h     |               |7509                      |0                      |
+|          |id             |7509                      |0                      |
+|          |name           |7509                      |0                      |
+|          |upg            |7509                      |0                      |
+|10759     |               |1                         |1                      |
+|          |wrd            |1                         |1                      |
+|          |pos            |1                         |1                      |
+|10786     |               |1                         |1                      |
+|          |wrd            |1                         |1                      |
+|          |pos            |1                         |1                      |
+|10772     |               |1                         |1                      |
+|          |wrd            |1                         |1                      |
+|          |pos            |1                         |1                      |
+|10769     |               |1                         |1                      |
+|          |wrd            |1                         |1                      |
+|          |pos            |1                         |1                      |
+|10773     |               |1                         |1                      |
+|          |wrd            |1                         |1                      |
+|          |pos            |1                         |1                      |
