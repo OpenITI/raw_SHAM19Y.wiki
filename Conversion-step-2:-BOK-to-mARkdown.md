@@ -43,7 +43,7 @@ A Python script (`_05_to_OpenITI_mARkdown.py`) is then used to build the text fi
 * the script then loops through the rows in the `txxxx` table and maps the table of contents to the pages in the `newBook` dictionary: 
     * using the `tit` (title text) and `lvl` (title level) fields from the `txxxx` table, it prefixes the titles in the text (in the `newBook` dictionary) with the relevant mARkdown tag (`###` + a number of pipes (`|`)) using a `re.sub()` operation
 
-    NB: the tags are appended with an `AUTO` tag to show that these title tags were inserted automatically; this `AUTO` tag should later be removed in a manual check. If the automatic insertion failed (e.g., because the title is not mentioned in the text), the title is added at the top of the page and appended with a `CHECK` tag.
+        NB: the tags are appended with an `AUTO` tag to show that these title tags were inserted automatically; this `AUTO` tag should later be removed in a manual check. If the automatic insertion failed (e.g., because the title is not mentioned in the text), the title is added at the top of the page and appended with a `CHECK` tag.
 
 * the script then extracts all metadata from the  `main` table and converts it to a string (each line prepended with a `#META#` tag)
 * the book is assembled by joining the pages in the `newBook` dictionary
@@ -65,4 +65,5 @@ A Python script is used to convert the bok files directly:
     * structural markup is added to the text fragment by a `re.sub` operation using the `tit` and `lvl` fields of the `txxxx` table
     * the text fragment is added to the `text` string
 * the metadata and text are then joined and saved to file
+
 NB: the `pypyodbc` library has trouble converting the Windows-1256 formatted strings in the bok file to utf-8; in order to deal with the encoding problem, the `text` and `endnotes` strings are written to a temp file, which is then converted to utf-8
