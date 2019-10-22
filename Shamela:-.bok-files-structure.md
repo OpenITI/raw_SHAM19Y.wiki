@@ -34,7 +34,8 @@ The files contain the following tables and columns:
     * bk : book title
     * auth : short version of the author’s name
     * lng : long version of the author’s name
-    * authinf : longer information on the author
+    * inf : information about the book
+    * authinf : information on the author
     * higrid : Hijri date of the author’s death (date, or sometimes “معاصر”, if author is still alive)
     * ad : AD/CE date of the author’s death (e.g., 855; 99999 if “muʿāṣir”, contemporary)
     * cat : genre
@@ -42,7 +43,6 @@ The files contain the following tables and columns:
     * aseal : ? (e.g., 08BF59FA)
     * blnk : ? (e.g., None)
     * bver : ? (e.g., 1)
-    * inf : ? (e.g., None)
     * islamshort : ? (e.g., 0)
     * oauth : Shamela author ID?? (e.g., 71)
     * oauthver : ? (e.g., 5)
