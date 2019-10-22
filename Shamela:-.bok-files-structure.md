@@ -56,16 +56,16 @@ The files contain the following tables and columns:
     * vername : ? (only has data  in 16/7509 files)
 
 * bxxxx (where xxxx is the Shamela id number of the book): contains the text
-	* id : id of the section
-	* page : the page number
-	* part : the volume number
-	* nass : the text of the page
+	* id : id number of the current page
+	* page : the page number of the current page
+	* part : the volume number of the current page
+	* nass : the text of the current page
+	* sora : the number of the first sūra discussed in the current page (in tafsīr works)
+	* aya : the number of the first āya discussed  in the current page (in tafsīr works) 
+	* na : the number of āyas discussed in the current page (in tafsīr works); i.e., aya + na of the current page = aya of the next page (usually; sometimes, a number of āyas are discussed together in the space of more than one page)
 	* b1  
 	* hno  
-	* aya  
-	* sora 
 	* seal 
-	* na 
 * txxxx (where xxxx is the Shamela id number of the book): contains the headings of each section
 	* id : id of the section (see also bxxxx)
 	* lvl : level of the section (1 = highest)
