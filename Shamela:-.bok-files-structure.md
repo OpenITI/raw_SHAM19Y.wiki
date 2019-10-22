@@ -1,6 +1,6 @@
 Shamela bok files are downloadable as zipped folders in the RAR format from all book pages on its website.
 
-![Shamela bok file thumbnail](https://shamela.ws/files/img/front/bok.png)
+![Shamela bok file](https://shamela.ws/files/img/front/bok.png)
 
 Bok files are in fact mdb database files and can be opened in MS Access, or accessed with an odbc ([Open DataBase Connectivity](https://nl.wikipedia.org/wiki/Open_DataBase_Connectivity)) driver (e.g., [pypyodbc](https://pypi.org/project/pypyodbc/) for Python). 
 
@@ -56,21 +56,24 @@ The files contain the following tables and columns:
     * vername : ? (only has data  in 16/7509 files)
 
 * bxxxx (where xxxx is the Shamela id number of the book): contains the text
-	* id : id number of the current page
-	* page : the page number of the current page
+	* id : id number of the current (section of) page (note that the same page may contain a number of sections with different ids!)
+	* page : the page number (as in the printed copy) of the current page
 	* part : the volume number of the current page
 	* nass : the text of the current page
 	* sora : the number of the first sūra discussed in the current page (in tafsīr works)
 	* aya : the number of the first āya discussed  in the current page (in tafsīr works) 
 	* na : the number of āyas discussed in the current page (in tafsīr works); i.e., aya + na of the current page = aya of the next page (usually; sometimes, a number of āyas are discussed together in the space of more than one page)
-	* b1  
-	* hno  
-	* seal 
+	* hno : ḥadīth number (as printed in the text) 
+	* seal : ? (8-number hexadeximal code)
+	* b1 : ? 
+	* b2 : ? 
+	* b3 : ? 
+	* b4 : ? 
 * txxxx (where xxxx is the Shamela id number of the book): contains the headings of each section
-	* id : id of the section (see also bxxxx)
+	* id : id of the page section (see also bxxxx)
+	* tit : title (heading) of the page section
 	* lvl : level of the section (1 = highest)
-	* sub : 
-	* tit : title of the section
+	* sub : 0 if there is only one title in a section; subsequent titles in the same page section are given numbers 1, 2, etc.
 * nBound
 	* bcode 
 	* dver 
@@ -130,6 +133,8 @@ The files contain the following tables and columns:
 
 ## Overview of the frequency of these tables and columns in the Shamela bok files:
 
+The following overview is the result of an analysis of all bok files scraped from Shamela in October 2019:
+
 |table name|column name    |present in number of files|data in number of files|
 |----------|---------------|--------------------------|-----------------------|
 |bxxxx     |               |7509                      |7509                   |
@@ -142,20 +147,20 @@ The files contain the following tables and columns:
 |          |na             |1027                      |100                    |
 |          |sora           |1027                      |100                    |
 |          |aya            |1027                      |100                    |
-|          |ppage1         |40                        |40                     |
-|          |ppart1         |40                        |40                     |
 |          |b1             |17                        |17                     |
-|          |blnk           |16                        |16                     |
-|          |ppart2         |7                         |7                      |
-|          |ppart3         |7                         |7                      |
-|          |ppage3         |7                         |7                      |
-|          |ppage2         |7                         |7                      |
-|          |done           |3                         |3                      |
-|          |ppage4         |2                         |2                      |
-|          |ppart4         |2                         |2                      |
-|          |b4             |1                         |1                      |
 |          |b2             |1                         |1                      |
 |          |b3             |1                         |1                      |
+|          |b4             |1                         |1                      |
+|          |blnk           |16                        |16                     |
+|          |ppart1         |40                        |40                     |
+|          |ppage1         |40                        |40                     |
+|          |ppart2         |7                         |7                      |
+|          |ppage2         |7                         |7                      |
+|          |ppart3         |7                         |7                      |
+|          |ppage3         |7                         |7                      |
+|          |ppart4         |2                         |2                      |
+|          |ppage4         |2                         |2                      |
+|          |done           |3                         |3                      |
 |          |bhno           |1                         |1                      |
 |Main      |               |7509                      |7509                   |
 |          |oauth          |7509                      |7509                   |
