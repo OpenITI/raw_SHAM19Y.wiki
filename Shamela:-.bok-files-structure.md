@@ -116,10 +116,10 @@ The files contain the following tables and columns:
 	* matn 
 	* matnid 
 	* sharhid 
-* Shorts
-	* ramz 
-	* bk 
-	* nass 
+* Shorts : abbreviations used in the book
+	* bk : Shamela BookID
+	* ramz : abbreviation (e.g., in Shamela0008: "Q" for "السؤال")
+	* nass : the expression the abbreviation refers to (e.g., in Shamela0008: "السؤال" is referred to by ramz "Q")
 * avPdf
 	* onum
 	* def
