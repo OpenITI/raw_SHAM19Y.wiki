@@ -33,28 +33,44 @@ done
 
 ## JSON > mARkdown:
 
-A Python script (`_05_to_OpenITI_mARkdown.py`) is then used to build the text files from the tables in the json file: 
+Use the shamela_converter from the openiti Python library to convert the json file into mARkdown: 
 
-* first, the entire dictionary is deNoised (i.e., short vowels, kashīdas, etc. are removed)
-* the script loops through all the rows in the `bxxxx` table and builds a new `newBook` dictionary (keys: page id, value: page content)
-    * gets the page and volume numbers of the page
-    * gets the text content of the page
-    * removes the footnotes (which are separated from the main text by a number of underscores ________) using the regex `\n_+\n`
-* the script then loops through the rows in the `txxxx` table and maps the table of contents to the pages in the `newBook` dictionary: 
-    * using the `tit` (title text) and `lvl` (title level) fields from the `txxxx` table, it prefixes the titles in the text (in the `newBook` dictionary) with the relevant mARkdown tag (`###` + a number of pipes (`|`)) using a `re.sub()` operation
+```
+from openiti.new_books.convert.shamela_converter import BokJsonConverter
 
-        NB: the tags are appended with an `AUTO` tag to show that these title tags were inserted automatically; this `AUTO` tag should later be removed in a manual check. If the automatic insertion failed (e.g., because the title is not mentioned in the text), the title is added at the top of the page and appended with a `CHECK` tag.
-
-* the script then extracts all metadata from the  `main` table and converts it to a string (each line prepended with a `#META#` tag)
-* the book is assembled by joining the pages in the `newBook` dictionary
-* paragraph tags (#) are prepended to every new line in the text; to make the files more readable in a reader like EditPadPro, line breaks (followed by `~~`) are then introduced after every ca. 72 characters
-* finally, the book is assembled by adding together the magicValue ######OpenITI#, the metadata, and the text, and the file is saved to the mARkdown folder
-
+conv = BokJsonConverter()
+conv.convert_files_in_folder("./3_json", dest_folder="./4_openITImARkdown")
+```
 
 
 # Windows
 
-A Python script is used to convert the bok files directly: 
+## Using Windows Subsystem for Linux
+
+If WSL is installed, the easiest way to convert the bok files is
+to convert them to json format first, and then use a Python script
+to build the text files from these json files. 
+
+### bok to json:
+Use this bash script (requires mdbtools and miller packages; 
+to install those: run `sudo apt-get install mdbtools miller`)
+
+Usage: `bash ./_03_bok2json.sh ./2_bok ./3_json`
+
+### json to mARkdown:
+
+Use the shamela_converter from the openiti Python library to convert the json file into mARkdown: 
+
+```
+from openiti.new_books.convert.shamela_converter import BokJsonConverter
+
+conv = BokJsonConverter()
+conv.convert_files_in_folder("./3_json", dest_folder="./4_openITImARkdown")
+```
+
+## Without WSL:
+
+A Python script is used to convert the bok files directly (NB: this method seems to create problems on Windows 11): 
 
 * the database in the bok files is accessed using the `pypyodbc` library
 * the metadata is extracted from the `main` table
